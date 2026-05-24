@@ -1,0 +1,11 @@
+{
+  "source_txt": "data/data.txt",
+  "server_base_url": "http://127.0.0.1:8001",
+  "status_endpoint": "/status",
+  "ingest_endpoint": "/ingest",
+  "delay_seconds": 10,
+  "request_timeout_seconds": 5,
+  "encoding": "utf-8-sig",
+  "line_separator": ";",
+  "decimal_separator": ","
+}

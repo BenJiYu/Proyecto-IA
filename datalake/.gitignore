@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Datos y datasets
+TurbinaGas_DataLake/
+*.xlsx
+*.parquet
+*.csv
+
+# Temporales
+tmp/
+data_tmp/
+logs_tmp/
+.ipynb_checkpoints/
+
+# Configuracion sensible
+.env
+config/secrets.yaml
+config/credentials.json
+config/token.json

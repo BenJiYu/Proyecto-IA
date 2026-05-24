@@ -1,0 +1,175 @@
+project:
+  name: "Gas Turbine IA and Big Data"
+  phase: "Phase 1"
+  batch_prefix: "LOT"
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+
+datalake_path: "TurbinaGas_DataLake"
+
+file_pattern: "^TG_SENSORES_\\d{4}_\\d{2}\\.xlsx$"
+expected_extension: ".xlsx"
+
+hashing:
+  algorithm: "sha256"
+  chunk_size_bytes: 1048576
+
+landing:
+  incoming: "00_landing/incoming"
+
+raw:
+  excel_original: "01_raw/excel_original"
+
+bronze:
+  parquet_monthly: "02_bronze/parquet_monthly"
+
+silver:
+  cleaned_monthly: "03_silver/cleaned_monthly"
+
+gold:
+  final_clean_current: "04_gold/final_clean/current"
+  final_clean_backup: "04_gold/final_clean/backup"
+  final_clean_versions: "04_gold/final_clean/versions"
+  replication_factor: 2
+  max_versions_to_keep: 3
+
+logs:
+  ingestion: "06_logs/ingestion/log_ingesta.csv"
+  raw_validation: "06_logs/validation/log_validacion_raw.csv"
+  raw_to_bronze: "06_logs/validation/log_raw_to_bronze.csv"
+  sensor_status_codes: "06_logs/validation/log_sensor_status_codes.csv"
+  bronze_to_silver: "06_logs/cleaning/log_bronze_to_silver.csv"
+  build_gold_clean: "06_logs/cleaning/log_build_gold_clean.csv"
+  gold_integrated_periods: "06_logs/cleaning/log_gold_integrated_periods.csv"
+  errors: "06_logs/errors"
+
+quarantine:
+  raw_validation: "07_quarantine/raw_validation"
+
+file_size:
+  min_mb: 5
+  max_mb: 60
+
+raw_to_bronze:
+  expected_columns: 73
+  timestamp_column: "timestamp_local"
+  expected_frequency_minutes: 1
+  min_valid_rows: 30000
+  generate_sensor_status_log: true
+  validate_bronze_readback: true
+  monthly_interval_mode: "start_of_month_to_start_of_next_month"
+
+silver_cleaning:
+  timestamp_reference: "timestamp_utc"
+  local_timestamp_column: "timestamp_local"
+  expected_frequency_minutes: 1
+  reprocess_existing_outputs: true
+  schema_reference_mode: "first_bronze_file"
+  duplicate_conflict_policy: "keep_most_coherent"
+  duplicate_conflict_fallback: "keep_first"
+  min_numeric_values_for_duplicate_score: 3
+  duplicate_warning_threshold_count: 10
+  duplicate_warning_threshold_percentage: 0.05
+  duplicate_critical_threshold_percentage: 0.5
+  duplicate_threshold_interpretation: "fraction_0_to_1"
+  gap_warning_minutes: 10
+  gap_critical_minutes: 60
+  gap_warning_count: 10
+  allow_incomplete_latest_period: true
+  latest_period_policy: "allow_partial_month"
+  latest_period_requires_current_calendar_month: true
+  preserve_constant_columns: true
+  preserve_zero_only_columns: true
+  preserve_full_nan_columns: true
+  preserve_outliers: true
+  validate_silver_readback: true
+
+gold_clean:
+  build_mode: "incremental"
+  allow_full_rebuild_if_silver_available: true
+  enforce_official_closed_period: true
+  official_last_period: "2026-04"
+  period_after_official_policy: "exclude_from_official_gold"
+  output_file_name: "TG_dataset_clean_current.parquet"
+  timestamp_reference: "timestamp_utc"
+  local_timestamp_column: "timestamp_local"
+  expected_frequency_minutes: 1
+  schema_reference_mode: "first_silver_file"
+  strict_schema_match: true
+  prevent_duplicate_periods: true
+  validate_before_update: true
+  validate_readback: true
+  require_non_empty_dataset: true
+  require_timestamp_sorted: true
+  allow_row_decrease: false
+  temporary_suffix: "_tmp"
+  inherit_incomplete_boundaries_from_silver_log: true
+  duplicate_conflict_policy: "keep_most_coherent"
+  duplicate_conflict_fallback: "keep_first"
+  min_numeric_values_for_duplicate_score: 3
+  duplicate_warning_threshold_count: 1
+  duplicate_warning_threshold_percentage: 0.0001
+  duplicate_critical_threshold_percentage: 0.001
+  gap_warning_minutes: 10
+  gap_critical_minutes: 60
+  gap_warning_count: 10
+
+retention:
+  enabled: false
+  landing:
+    cleanup_enabled: false
+    max_files_to_keep:
+    delete_after_successful_copy_to_raw: false
+  raw:
+    cleanup_enabled: false
+    max_files_to_keep: 36
+    delete_only_if_bronze_created: true
+    delete_only_if_gold_integrated: true
+  bronze:
+    cleanup_enabled: false
+    max_files_to_keep: 36
+    delete_only_if_silver_created: true
+    delete_only_if_gold_integrated: true
+  silver:
+    cleanup_enabled: false
+    max_files_to_keep: 36
+    keep_integrated_silver: true
+    archive_older_after_gold_integration: false
+    delete_older_after_gold_integration: false
+    delete_only_if_gold_integrated: true
+  gold:
+    max_versions_to_keep: 3
+    replication_factor: 2
+
+parquet:
+  compression_codec: "snappy"
+
+time:
+  source_timezone: "Atlantic/Canary"
+  target_timezone: "UTC"
+  keep_local_timestamp: true
+  ambiguous_policy: "infer"
+  nonexistent_policy: "shift_forward"
+
+sensor_status_codes:
+  - "Scan Timeout"
+  - "Equip Fail"
+  - "Configure"
+  - "Comm Fail"
+  - "Unit Down"
+
+landing_states:
+  new: "NEW"
+  already_ingested: "ALREADY_INGESTED"
+  modified_file: "MODIFIED_FILE"
+  possible_duplicate: "POSSIBLE_DUPLICATE"
+  extension_error: "ERROR_EXTENSION"
+  name_error: "ERROR_NAME"
+  size_error: "ERROR_SIZE"
+  access_error: "ERROR_ACCESS"
+  invalid_month_error: "ERROR_INVALID_MONTH"
+  duplicated_period_in_incoming_error: "ERROR_DUPLICATED_PERIOD_IN_INCOMING"
+  period_already_in_raw_error: "ERROR_PERIOD_ALREADY_IN_RAW"
+
+landing_actions:
+  pass_validation: "PASS_VALIDATION"
+  do_not_process: "DO_NOT_PROCESS"

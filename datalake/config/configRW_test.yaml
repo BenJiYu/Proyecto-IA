@@ -1,0 +1,62 @@
+project:
+  benchmark_name: "RW_test"
+  description: "Benchmark comparativo de lectura, escritura y tamano para justificar formatos CSV y Parquet"
+  timezone: "Atlantic/Canary"
+
+paths:
+  gold_clean_source: "TurbinaGas_DataLake/04_gold/final_clean/current/TG_dataset_clean_current.parquet"
+  benchmark_root: "benchmarks/RW_test"
+  data_input: "benchmarks/RW_test/data/input"
+  data_generated: "benchmarks/RW_test/data/generated"
+  data_temp: "benchmarks/RW_test/data/temp"
+  results: "benchmarks/RW_test/results"
+  logs: "benchmarks/RW_test/logs"
+  scripts: "benchmarks/RW_test/scripts"
+
+files:
+  input_snappy: "TG_dataset_clean_current_input_snappy.parquet"
+  generated_csv: "TG_dataset_clean.csv"
+  generated_parquet_uncompressed: "TG_dataset_clean_uncompressed.parquet"
+  generated_parquet_snappy: "TG_dataset_clean_snappy.parquet"
+  generated_parquet_zstd: "TG_dataset_clean_zstd.parquet"
+  dataset_profile: "dataset_profile.csv"
+  benchmark_results: "benchmark_rw_results.csv"
+  benchmark_results_powerbi: "benchmark_rw_results_powerbi.csv"
+  system_info: "benchmark_system_info.csv"
+  prepare_log: "prepare_benchmark_datasets.log"
+  benchmark_log: "run_rw_benchmark.log"
+  system_info_log: "collect_system_info.log"
+
+parquet:
+  engine: "pyarrow"
+  compression_snappy: "snappy"
+  compression_zstd: "zstd"
+  compression_uncompressed:
+
+csv:
+  encoding: "utf-8"
+  separator: ","
+  index: false
+
+benchmark:
+  keep_temp_files: false
+  repeat_read_tests: 3
+  repeat_write_tests: 3
+  use_average_time: true
+  validate_shape_consistency: true
+  validate_columns_consistency: true
+  collect_system_info: true
+
+dataset_profile:
+  timestamp_utc_column: "timestamp_utc"
+  timestamp_local_column: "timestamp_local"
+  expected_frequency_minutes: 1
+  calculate_gaps: true
+  calculate_nulls: true
+  calculate_duplicates: true
+  calculate_column_types: true
+
+logging:
+  level: "INFO"
+  console_output: true
+  file_output: true

@@ -1,0 +1,39 @@
+{
+  "latest_status_file": "data/products/latest_status.json",
+  "latest_power_file": "data/products/latest_power.json",
+  "latest_anomaly_file": "data/products/latest_anomaly.json",
+  "live_values_file": "data/products/live_values.json",
+  "history_buffer_file": "data/products/history_buffer.json",
+  "visible_value_limit": 12,
+  "history_limit_default": 60,
+  "live_value_variables": [
+    "amb_temp",
+    "gen_act_pwr",
+    "turb_speed",
+    "gen_freq",
+    "sys_freq",
+    "sys_volt",
+    "air_q",
+    "water_inj_air_q",
+    "diesel_inj_q",
+    "compr_ratio",
+    "turb_disch_temp",
+    "gen_volt"
+  ],
+  "operational_states": [
+    "stopped",
+    "transient",
+    "running_low_load",
+    "running_medium_load",
+    "running_high_load",
+    "unknown"
+  ],
+  "digital_twin_states": [
+    "stop",
+    "low",
+    "medium",
+    "high"
+  ],
+  "digital_twin_enabled": true,
+  "digital_twin_dataset_file": "models/digital_twin/TG_dataset_digital_twin_v1.parquet"
+}

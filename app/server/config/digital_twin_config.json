@@ -1,0 +1,38 @@
+{
+  "input_dataset_path": "models/digital_twin/TG_dataset_digital_twin_v1.parquet",
+  "output_reference_path": "models/digital_twin/digital_twin_reference.parquet",
+  "output_summary_path": "models/digital_twin/digital_twin_reference_summary.json",
+  "operational_state_column": "operational_state_rule_based",
+  "stable_state_mapping": {
+    "stopped": "stop",
+    "running_low_load": "low",
+    "running_medium_load": "medium",
+    "running_high_load": "high"
+  },
+  "excluded_states": [
+    "startup_shutdown_or_transient",
+    "transient",
+    "unknown"
+  ],
+  "numeric_only": true,
+  "exclude_columns": [
+    "timestamp_local",
+    "timestamp_utc",
+    "operational_state_rule_based",
+    "load_level_rule_based",
+    "year",
+    "month",
+    "day",
+    "hour"
+  ],
+  "optional_anomaly_filter": {
+    "enabled": false,
+    "status_column": "anomaly_status",
+    "exclude_values": [
+      "anomaly",
+      "ANOMALY"
+    ]
+  },
+  "unknown_tag_policy": "others",
+  "min_samples_per_regime_tag": 5
+}

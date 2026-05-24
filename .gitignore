@@ -1,0 +1,108 @@
+# Entornos locales
+.venv/
+venv/
+env/
+ENV/
+**/.venv/
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Configuracion local y secretos
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+config/secrets.yaml
+config/credentials.json
+config/token.json
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+*.temp
+*.bak
+~$*
+
+# Logs y ejecuciones locales
+*.log
+**/logs/*
+!**/logs/.gitkeep
+models/execution_sequence_logs/*
+
+# Textos auxiliares generados. Mantener requirements para reproducibilidad.
+*.txt
+!requirements.txt
+!**/requirements.txt
+
+# Datasets y artefactos pesados o generados
+*.parquet
+*.joblib
+*.pkl
+*.pickle
+*.xlsx
+*.xls
+*.zip
+*.7z
+*.tar
+*.gz
+*.png
+
+# Data Lake operativo y datos derivados
+datalake/TurbinaGas_DataLake/
+datalake/benchmarks/RW_test/data/
+datalake/analysis/**/data/
+datalake/analysis/**/figures/
+
+# Modelado: datasets, metricas, exports y modelos generados
+models/apartado 7/
+models/COLAB models/
+models/INFORME FINAL FASE 2.docx
+models/LOCAL_vs_COLAB.docx
+models/*/reports/*LOCAL_vs_COLAB.docx
+models/*/reports/informe_resultados_*.docx
+!models/*/reports/informe_resultados_*_mejorado.docx
+models/**/data/*
+models/**/exports/*
+models/**/figures/*
+models/**/models/*
+models/**/metrics/*
+models/**/logs/*
+!models/**/data/.gitkeep
+!models/**/exports/.gitkeep
+!models/**/figures/.gitkeep
+!models/**/models/.gitkeep
+!models/**/metrics/.gitkeep
+!models/**/logs/.gitkeep
+
+# App: datos vivos y artefactos runtime
+!app/consumer_app/assets/turbine.png
+app/emitter/data/*
+!app/emitter/data/.gitkeep
+app/server/data/raw/*
+app/server/data/products/*
+app/server/data/temp/*
+app/server/logs/*
+!app/server/logs/.gitkeep
+app/server/models/**/*.parquet
+app/server/models/**/*.joblib
+app/server/models/**/*.pkl
+app/server/models/**/*.json

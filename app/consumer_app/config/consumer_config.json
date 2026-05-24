@@ -1,0 +1,9 @@
+{
+  "server_base_url": "http://127.0.0.1:8001",
+  "refresh_seconds": 5,
+  "history_limit": 60,
+  "request_timeout_seconds": 3,
+  "default_history_variable": "gen_act_pwr",
+  "diagram_asset": "assets/turbine.png",
+  "digital_twin_enabled": true
+}

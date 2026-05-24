@@ -1,0 +1,45 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs generados
+*.log
+server/logs/*
+!server/logs/.gitkeep
+
+# Datos fuente copiados manualmente para el emitter
+emitter/data/*
+!emitter/data/.gitkeep
+
+# Datos generados del backend
+server/data/**
+!server/data/**/
+!server/data/**/.gitkeep
+!server/data/metadata/*.csv
+
+# Modelos pesados
+*.joblib
+*.pkl
+server/models/**/*.parquet
+
+# Exports generados
+server/data/export/**/*.xlsx
+
+# Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,91 @@
+project:
+  name: "Gas Turbine IA and Big Data"
+  phase: "operational_labeling"
+  version: "v1"
+  timezone: "Atlantic/Canary"
+
+input:
+  operational_core_raw_path: "TurbinaGas_DataLake/04_gold/final_models/operational_core/TG_dataset_operational_core_raw_v1.parquet"
+
+output:
+  labeled_dataset_path: "TurbinaGas_DataLake/04_gold/final_models/operational_core/TG_dataset_operational_core_labeled_v1.parquet"
+
+analysis:
+  root: "analysis/operational_labeling"
+  data_dir: "analysis/operational_labeling/data"
+  metrics_dir: "analysis/operational_labeling/metrics"
+  figures_dir: "analysis/operational_labeling/figures"
+  logs_dir: "analysis/operational_labeling/logs"
+  reports_dir: "analysis/operational_labeling/reports"
+
+files:
+  descriptive_stats: "operational_labeling_descriptive_stats.csv"
+  operational_state_distribution: "operational_state_distribution.csv"
+  operational_state_feature_summary: "operational_state_feature_summary.csv"
+  load_level_distribution: "load_level_distribution.csv"
+  validation_summary: "operational_labeling_validation_summary.csv"
+  thresholds_json: "operational_state_thresholds.json"
+  execution_log_json: "execution_log.json"
+  environment_info_json: "environment_info.json"
+  summary_report: "operational_labeling_summary.txt"
+  rules_report: "operational_state_rules.txt"
+
+columns:
+  timestamp_utc: "timestamp_utc"
+  operational_state: "operational_state_rule_based"
+  load_level: "load_level_rule_based"
+  required:
+    - "timestamp_utc"
+    - "gen_act_pwr"
+    - "turb_speed"
+    - "gen_freq"
+    - "air_q"
+    - "diesel_inj_q"
+  labeling_features:
+    - "gen_act_pwr"
+    - "turb_speed"
+    - "gen_freq"
+    - "air_q"
+    - "diesel_inj_q"
+
+parquet:
+  engine: "pyarrow"
+  compression: "snappy"
+
+labeling:
+  temporal_resolution: "1min"
+  stopped_min_indicators: 4
+  stopped_power_threshold_mw: 1.0
+  stopped_speed_threshold_rpm: 100.0
+  stopped_freq_threshold_hz: 5.0
+  stopped_air_quantile_from_preliminary_stopped: 0.95
+  stopped_fuel_quantile_from_preliminary_stopped: 0.95
+  stopped_fuel_min_threshold: 0.05
+  running_speed_threshold_rpm: 1000.0
+  running_freq_min_hz: 40.0
+  running_freq_max_hz: 55.0
+  running_air_quantile_from_preliminary_running: 0.01
+  running_fuel_quantile_from_preliminary_running: 0.01
+  transient_power_delta_quantile: 0.95
+  running_low_load_quantile: 0.33
+  running_medium_load_quantile: 0.66
+  unknown_warning_percentage: 10.0
+
+figures:
+  operational_state_distribution: "operational_state_distribution.png"
+  variables_by_state:
+    gen_act_pwr: "gen_act_pwr_by_operational_state.png"
+    turb_speed: "turb_speed_by_operational_state.png"
+    gen_freq: "gen_freq_by_operational_state.png"
+    air_q: "air_q_by_operational_state.png"
+    diesel_inj_q: "diesel_inj_q_by_operational_state.png"
+
+validation:
+  require_non_empty_input: true
+  require_timestamp_sorted: true
+  require_no_null_operational_state: true
+  require_row_count_preserved: true
+  check_parquet_compression_metadata: true
+
+logging:
+  console_output: true

@@ -1,0 +1,242 @@
+project:
+  name: "Gas Turbine IA and Big Data"
+  phase: "final_model_datasets"
+  version: "v1"
+  timezone: "Atlantic/Canary"
+
+input:
+  processed_v1_path: "TurbinaGas_DataLake/04_gold/final_processed/current/TG_dataset_processed_v1.parquet"
+  sensor_dictionary_path: "metadata/tag_dictionary.csv"
+
+output:
+  final_models_root: "TurbinaGas_DataLake/04_gold/final_models"
+  operational_core_dir: "TurbinaGas_DataLake/04_gold/final_models/operational_core"
+  broad_monitoring_dir: "TurbinaGas_DataLake/04_gold/final_models/broad_monitoring"
+  digital_twin_dir: "TurbinaGas_DataLake/04_gold/final_models/digital_twin"
+
+logs:
+  root: "TurbinaGas_DataLake/06_logs/final_models"
+  operational_core_dir: "TurbinaGas_DataLake/06_logs/final_models/operational_core"
+  broad_monitoring_dir: "TurbinaGas_DataLake/06_logs/final_models/broad_monitoring"
+  digital_twin_dir: "TurbinaGas_DataLake/06_logs/final_models/digital_twin"
+  creation_log: "TurbinaGas_DataLake/06_logs/final_models/log_final_models_creation.csv"
+  detail_log: "TurbinaGas_DataLake/06_logs/final_models/log_final_models_detail.csv"
+
+analysis:
+  root: "analysis/final_models"
+  reports_dir: "analysis/final_models/reports"
+  figures_dir: "analysis/final_models/figures"
+  results_dir: "analysis/final_models/results"
+  logs_dir: "analysis/final_models/logs"
+  model_artifacts_dir: "analysis/final_models/model_artifacts"
+
+files:
+  final_models_report_txt: "final_models_report.txt"
+  final_models_report_docx: "final_models_report.docx"
+  final_models_report_log: "generate_final_models_report.log"
+  final_models_docx_log: "generate_final_models_docx.log"
+  operational_core_scaler_metadata: "operational_core_scaler_metadata.csv"
+  operational_core_scaler_params: "operational_core_scaler_params.csv"
+  operational_core_scaler_artifact: "operational_core_standard_scaler.pkl"
+  broad_monitoring_scaler_metadata: "broad_monitoring_scaler_metadata.csv"
+  broad_monitoring_scaler_params: "broad_monitoring_scaler_params.csv"
+  broad_monitoring_scaler_artifact: "broad_monitoring_standard_scaler.pkl"
+  broad_monitoring_pca_artifact: "broad_monitoring_pca95.pkl"
+  broad_monitoring_pca_explained_variance: "broad_monitoring_pca_explained_variance.csv"
+  broad_monitoring_pca_loadings: "broad_monitoring_pca_loadings.csv"
+  broad_monitoring_pca_metadata: "broad_monitoring_pca_metadata.csv"
+  digital_twin_operational_state_summary: "digital_twin_operational_state_summary.csv"
+  digital_twin_load_level_summary: "digital_twin_load_level_summary.csv"
+  digital_twin_rule_thresholds: "digital_twin_rule_thresholds.csv"
+  final_models_inventory: "final_models_inventory.csv"
+  broad_monitoring_pca_explained_variance_figure: "broad_monitoring_pca_explained_variance.png"
+  broad_monitoring_pca_cumulative_variance_figure: "broad_monitoring_pca_cumulative_variance.png"
+  broad_monitoring_pca_pc1_pc2_projection_figure: "broad_monitoring_pca_pc1_pc2_projection.png"
+
+parquet:
+  engine: "pyarrow"
+  compression: "snappy"
+
+columns:
+  timestamp_utc: "timestamp_utc"
+  timestamp_local: "timestamp_local"
+  sensor_id: "sensor_id"
+  variable_name: "variable_name"
+  physical_quantity: "physical_quantity"
+  operational_family: "operational_family"
+  description: "description"
+  use_in_modeling: "use_in_modeling"
+
+excluded_variables:
+  variable_names:
+    - "inj_ratio"
+    - "compr_ratio_limit"
+    - "turb_corr_speed"
+
+scaling:
+  method: "standard"
+  scaler_name: "StandardScaler"
+
+pca:
+  variance_threshold: 0.95
+  random_state: 42
+  create_pc1_pc2_projection: true
+  pc1_pc2_projection_sample_size: 20000
+
+operational_state:
+  stopped_power_mw: 1.0
+  stopped_speed_rpm: 100.0
+  running_speed_rpm: 1000.0
+  running_freq_hz: 40.0
+  transient_power_delta_quantile: 0.95
+
+operational_core:
+  output_raw: "TurbinaGas_DataLake/04_gold/final_models/operational_core/TG_dataset_operational_core_raw_v1.parquet"
+  output_scaled: "TurbinaGas_DataLake/04_gold/final_models/operational_core/TG_dataset_operational_core_scaled_zscore_v1.parquet"
+  features:
+    - "gen_act_pwr"
+    - "turb_speed"
+    - "gen_freq"
+    - "sys_freq"
+    - "air_q"
+    - "diesel_inj_q"
+    - "compr_ratio"
+    - "gen_disch_press"
+    - "turb_disch_temp"
+    - "gen_volt"
+    - "sys_volt"
+    - "flame_int_1"
+    - "flame_int_2"
+    - "flame_int_3"
+    - "flame_int_4"
+
+broad_monitoring:
+  output_scaled: "TurbinaGas_DataLake/04_gold/final_models/broad_monitoring/TG_dataset_broad_monitoring_scaled_zscore_v1.parquet"
+  output_pca95: "TurbinaGas_DataLake/04_gold/final_models/broad_monitoring/TG_dataset_broad_monitoring_pca95_v1.parquet"
+  include_all_numeric_sensors_from_processed: true
+  exclude_columns:
+    - "timestamp_local"
+    - "timestamp_utc"
+
+digital_twin:
+  output: "TurbinaGas_DataLake/04_gold/final_models/digital_twin/TG_dataset_digital_twin_v1.parquet"
+  include_timestamp_utc: true
+  include_timestamp_local: true
+  include_operational_state_rule_based: true
+  include_load_level_rule_based: true
+  keep_variables:
+    - "gen_act_pwr"
+    - "gen_react_pwr"
+    - "turb_speed"
+    - "gen_freq"
+    - "sys_freq"
+    - "gen_volt"
+    - "sys_volt"
+    - "air_q"
+    - "diesel_inj_q"
+    - "water_inj_air_q"
+    - "compr_ratio"
+    - "gen_disch_press"
+    - "turb_disch_temp"
+    - "flame_int_1"
+    - "flame_int_2"
+    - "flame_int_3"
+    - "flame_int_4"
+    - "amb_temp"
+    - "exciter_curr"
+  aggregate_groups:
+    comp_brg_temp:
+      inputs:
+        - "comp_brg_temp_1"
+        - "comp_brg_temp_2"
+        - "comp_brg_temp_3"
+        - "comp_brg_temp_4"
+        - "comp_brg_temp_5"
+        - "comp_brg_temp_6"
+        - "comp_brg_temp_7"
+        - "comp_brg_temp_8"
+    gbx_brg_temp:
+      inputs:
+        - "gbx_brg_temp_1"
+        - "gbx_brg_temp_2"
+        - "gbx_brg_temp_3"
+        - "gbx_brg_temp_4"
+        - "gbx_brg_temp_5"
+        - "gbx_brg_temp_6"
+        - "gbx_brg_temp_7"
+        - "gbx_brg_temp_8"
+    gen_brg_temp:
+      inputs:
+        - "gen_brg_temp_1"
+        - "gen_brg_temp_2"
+    gen_temp:
+      inputs:
+        - "gen_temp_1"
+        - "gen_temp_2"
+        - "gen_temp_3"
+        - "gen_temp_4"
+        - "gen_temp_5"
+        - "gen_temp_6"
+        - "gen_temp_7"
+        - "gen_temp_8"
+        - "gen_temp_9"
+    gen_cold_air_temp:
+      inputs:
+        - "gen_cold_air_temp_1"
+        - "gen_cold_air_temp_2"
+    gen_hot_air_temp:
+      inputs:
+        - "gen_hot_air_temp_1"
+        - "gen_hot_air_temp_2"
+        - "gen_hot_air_temp_3"
+    turb_disch_temp:
+      inputs:
+        - "turb_disch_temp"
+        - "turb_disch_temp_1"
+        - "turb_disch_temp_2"
+        - "turb_disch_temp_3"
+    turb_vib:
+      inputs:
+        - "turb_vib_1"
+        - "turb_vib_2"
+        - "turb_vib_3"
+        - "turb_vib_4"
+    gbx_vib:
+      inputs:
+        - "gbx_vib_1"
+        - "gbx_vib_2"
+        - "gbx_vib_3"
+    gen_vib:
+      inputs:
+        - "gen_vib_1"
+        - "gen_vib_2"
+        - "gen_vib_3"
+        - "gen_vib_4"
+    overall_vib:
+      inputs:
+        - "turb_vib_1"
+        - "turb_vib_2"
+        - "turb_vib_3"
+        - "turb_vib_4"
+        - "gbx_vib_1"
+        - "gbx_vib_2"
+        - "gbx_vib_3"
+        - "gen_vib_1"
+        - "gen_vib_2"
+        - "gen_vib_3"
+        - "gen_vib_4"
+
+validation:
+  require_non_empty_input: true
+  require_non_empty_outputs: true
+  require_timestamp_sorted: true
+  require_row_count_preserved: true
+  check_duplicate_columns: true
+  check_excluded_columns_absent: true
+  check_timestamp_utc_exists: true
+  check_parquet_compression_metadata: true
+
+logging:
+  console_output: true
+  save_creation_log: true
+  save_detail_log: true

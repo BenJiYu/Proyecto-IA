@@ -1,0 +1,125 @@
+project:
+  module_name: "EDA_PROCESSED_COMPARATIVE"
+  description: "Analisis comparativo entre Gold Clean y processed_v1 de TurbinaGas"
+  timezone: "Atlantic/Canary"
+
+paths:
+  gold_clean_source: "TurbinaGas_DataLake/04_gold/final_clean/current/TG_dataset_clean_current.parquet"
+  processed_source: "TurbinaGas_DataLake/04_gold/final_processed/current/TG_dataset_processed_v1.parquet"
+  sensor_dictionary: "metadata/tag_dictionary.csv"
+  original_eda_results: "analysis/eda/results"
+  transformation_main_log: "TurbinaGas_DataLake/06_logs/transformation/log_transform_processed_v1.csv"
+  transformation_detail_log: "TurbinaGas_DataLake/06_logs/transformation/log_transform_rules_detail.csv"
+  eda_root: "analysis/eda_processed"
+  data: "analysis/eda_processed/data"
+  results: "analysis/eda_processed/results"
+  figures: "analysis/eda_processed/figures"
+  reports: "analysis/eda_processed/reports"
+  logs: "analysis/eda_processed/logs"
+  scripts: "analysis/eda_processed/scripts"
+
+files:
+  processed_eda_dataset: "TG_dataset_processed_eda.parquet"
+  processed_dataset_overview: "processed_dataset_overview.csv"
+  processed_sensor_dictionary_validation: "processed_sensor_dictionary_validation.csv"
+  processed_columns_profile: "processed_columns_profile.csv"
+  processed_time_coverage_by_month: "processed_time_coverage_by_month.csv"
+  comparison_overview: "comparison_overview.csv"
+  excluded_variables_comparison: "excluded_variables_comparison.csv"
+  sensor_change_summary: "sensor_change_summary.csv"
+  nulls_comparison: "nulls_comparison.csv"
+  negatives_comparison: "negatives_comparison.csv"
+  monthly_coverage_comparison: "monthly_coverage_comparison.csv"
+  records_by_month_comparison: "records_by_month_comparison.csv"
+  key_variable_correlation_comparison: "key_variable_correlation_comparison.csv"
+  key_variables_summary_comparison: "key_variables_summary_comparison.csv"
+  transformation_actions_summary: "transformation_actions_summary.csv"
+  family_change_summary: "family_change_summary.csv"
+  quantity_change_summary: "quantity_change_summary.csv"
+  eda_report: "eda_processed_report.txt"
+  eda_report_docx: "eda_processed_report.docx"
+  execution_log: "eda_processed_execution.log"
+  generate_report_log: "generate_eda_processed_report.log"
+  generate_docx_log: "generate_eda_processed_docx.log"
+
+eda:
+  preferred_timestamp_column: "timestamp_utc"
+  secondary_timestamp_column: "timestamp_local"
+  expected_frequency_minutes: 1
+  comparison_top_n: 20
+  key_timeseries_resample: "1D"
+  strong_change_focus_threshold: 0.01
+  result_paths_relative_in_report: true
+
+dictionary:
+  required_columns:
+    - "sensor_id"
+    - "variable_name"
+    - "description"
+    - "operational_family"
+    - "physical_quantity"
+    - "unit"
+    - "variable_type"
+  required_metadata_fields:
+    - "sensor_id"
+    - "variable_name"
+    - "description"
+    - "operational_family"
+    - "physical_quantity"
+    - "unit"
+
+figures:
+  records_by_month_comparison: "01_records_by_month_comparison.png"
+  monthly_coverage_comparison: "02_monthly_coverage_comparison.png"
+  nulls_before_after_top20: "03_nulls_before_after_top20.png"
+  null_reduction_top20: "04_null_reduction_top20.png"
+  negatives_before_after_top20: "05_negatives_before_after_top20.png"
+  negative_reduction_top20: "06_negative_reduction_top20.png"
+  changed_cells_top20: "07_changed_cells_top20.png"
+  changed_cells_percentage_top20: "08_changed_cells_percentage_top20.png"
+  key_variables_timeseries_before_after: "09_key_variables_timeseries_before_after.png"
+  key_variables_delta_timeseries: "10_key_variables_delta_timeseries.png"
+  key_variable_correlation_delta: "11_key_variable_correlation_delta.png"
+  key_variable_correlation_top_pairs: "12_key_variable_correlation_top_pairs.png"
+  excluded_variables_summary: "13_excluded_variables_summary.png"
+  transformation_actions_summary: "14_transformation_actions_summary.png"
+  family_impact_summary: "15_family_impact_summary.png"
+  quantity_impact_summary: "16_quantity_impact_summary.png"
+  key_variables:
+    - "gen_act_pwr"
+    - "gen_freq"
+    - "sys_volt"
+    - "air_q"
+    - "diesel_inj_q"
+    - "turb_speed"
+    - "turb_disch_temp"
+
+docx:
+  font_name: "Arial"
+  font_size_pt: 10
+  page_size: "A4"
+  margin_cm: 2
+  max_figure_width_cm: 16
+  include_figures: true
+  figure_order:
+    - "01_records_by_month_comparison.png"
+    - "02_monthly_coverage_comparison.png"
+    - "03_nulls_before_after_top20.png"
+    - "04_null_reduction_top20.png"
+    - "05_negatives_before_after_top20.png"
+    - "06_negative_reduction_top20.png"
+    - "07_changed_cells_top20.png"
+    - "08_changed_cells_percentage_top20.png"
+    - "09_key_variables_timeseries_before_after.png"
+    - "10_key_variables_delta_timeseries.png"
+    - "11_key_variable_correlation_delta.png"
+    - "12_key_variable_correlation_top_pairs.png"
+    - "13_excluded_variables_summary.png"
+    - "14_transformation_actions_summary.png"
+    - "15_family_impact_summary.png"
+    - "16_quantity_impact_summary.png"
+
+logging:
+  level: "INFO"
+  console_output: true
+  file_output: true

@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "created_from": [
+    "server/models/*/logs/*.json",
+    "server/models/*/metrics/*.csv",
+    "server/models/anomaly/transformation/*.csv",
+    "datalake/TurbinaGas_DataLake/06_logs/final_models/*.csv"
+  ],
+  "runtime_environment_reference": {
+    "python": "3.14.1",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit_learn": "1.8.0"
+  },
+  "common": {
+    "timestamp_column": "timestamp_utc",
+    "input_scale": "physical_units_after_basic_numeric_conversion",
+    "record_mapping": "server/config/tag_schema.json maps raw positions to sensor_id and variable_name",
+    "missing_model_policy": "controlled_fallback"
+  },
+  "models": {
+    "operational_state": {
+      "enabled": true,
+      "artifact_path": "models/operational_state/random_forest_operational_state.joblib",
+      "artifact_type": "sklearn_pipeline_or_estimator",
+      "selected_model_name": "rf_tuned",
+      "task": "classification",
+      "target_training_column": "operational_state_rule_based",
+      "output_field": "predicted_operational_state",
+      "features": [
+        "gen_act_pwr",
+        "turb_speed",
+        "gen_freq",
+        "sys_freq",
+        "air_q",
+        "diesel_inj_q",
+        "compr_ratio",
+        "gen_disch_press",
+        "turb_disch_temp",
+        "gen_volt",
+        "sys_volt",
+        "flame_int_1",
+        "flame_int_2",
+        "flame_int_3",
+        "flame_int_4"
+      ],
+      "excluded_columns": [
+        "timestamp_utc",
+        "operational_state_rule_based",
+        "load_level_rule_based",
+        "predicted_operational_state",
+        "cluster_id",
+        "anomaly_score",
+        "anomaly_label"
+      ],
+      "input_preprocessing": {
+        "numeric_conversion": true,
+        "scale": "physical_original_units",
+        "manual_scaling": false,
+        "note": "Do not apply external StandardScaler unless the loaded artifact itself contains one."
+      },
+      "expected_classes": [
+        "running_high_load",
+        "running_low_load",
+        "running_medium_load",
+        "stopped",
+        "transient"
+      ],
+      "probability_output": {
+        "use_predict_proba_if_available": true,
+        "confidence_field": "predicted_operational_state_confidence",
+        "per_class_prefix": "proba_"
+      }
+    },
+    "power_regression": {
+      "enabled": true,
+      "artifact_path": "models/power_regression/final_power_regression_model.joblib",
+      "artifact_type": "sklearn_pipeline",
+      "selected_model_name": "linear_regression",
+      "task": "regression",
+      "target_column": "gen_act_pwr",
+      "output_field": "expected_gen_act_pwr",
+      "features": [
+        "turb_speed",
+        "gen_freq",
+        "sys_freq",
+        "air_q",
+        "diesel_inj_q",
+        "compr_ratio",
+        "gen_disch_press",
+        "turb_disch_temp",
+        "gen_volt",
+        "sys_volt",
+        "flame_int_1",
+        "flame_int_2",
+        "flame_int_3",
+        "flame_int_4"
+      ],
+      "excluded_columns": [
+        "timestamp_utc",
+        "gen_act_pwr",
+        "operational_state_rule_based",
+        "predicted_operational_state",
+        "split",
+        "load_level_rule_based",
+        "anomaly_score",
+        "anomaly_label"
+      ],
+      "allowed_operational_states": [
+        "running_low_load",
+        "running_medium_load",
+        "running_high_load"
+      ],
+      "excluded_operational_states": [
+        "stopped",
+        "transient",
+        "unknown"
+      ],
+      "state_source": "predicted_operational_state",
+      "not_applicable_status": "not_applicable_state",
+      "input_preprocessing": {
+        "numeric_conversion": true,
+        "scale": "physical_original_units",
+        "manual_scaling": false,
+        "note": "The saved regression artifact contains its own preprocessing pipeline."
+      },
+      "postprocessing": {
+        "residual_formula": "power_residual = gen_act_pwr - expected_gen_act_pwr",
+        "abs_error_formula": "power_abs_error = abs(power_residual)",
+        "pct_error_formula": "power_error_pct = power_residual / expected_gen_act_pwr * 100",
+        "out_of_range_policy": "mark_status_out_of_range_prediction",
+        "reasonable_expected_power_range_mw": [
+          0,
+          100
+        ]
+      },
+      "known_risk": "Linear regression selected by validation RMSE showed unstable external_2026 predictions in metrics; keep out-of-range guard enabled."
+    },
+    "anomaly_detection": {
+      "enabled": true,
+      "primary_method": "pca_reconstruction_error",
+      "artifact_path": "models/anomaly/pca_reconstruction_model.joblib",
+      "centroid_artifact_path": "models/anomaly/centroid_reference.joblib",
+      "scaler_artifact_path": "models/anomaly/broad_monitoring_standard_scaler.pkl",
+      "artifact_type": "joblib_dict_with_imputer_pca_feature_columns_thresholds",
+      "task": "unsupervised_anomaly_score",
+      "features": [
+        "turb_vib_1",
+        "turb_vib_2",
+        "turb_vib_3",
+        "turb_vib_4",
+        "gbx_vib_1",
+        "gbx_vib_2",
+        "gbx_vib_3",
+        "gen_vib_1",
+        "gen_vib_2",
+        "gen_vib_3",
+        "gen_vib_4",
+        "gen_act_pwr",
+        "gen_react_pwr",
+        "gen_freq",
+        "gen_volt",
+        "sys_freq",
+        "sys_volt",
+        "air_q",
+        "amb_temp",
+        "exciter_curr",
+        "gen_disch_press",
+        "compr_ratio",
+        "turb_disch_temp",
+        "gen_disch_press_1",
+        "gen_disch_press_2",
+        "gen_disch_press_3",
+        "turb_disch_temp_1",
+        "turb_disch_temp_2",
+        "turb_disch_temp_3",
+        "water_inj_air_q",
+        "diesel_inj_q",
+        "turb_speed",
+        "turb_proc_speed",
+        "gbx_brg_temp_1",
+        "gbx_brg_temp_2",
+        "comp_brg_temp_1",
+        "comp_brg_temp_3",
+        "comp_brg_temp_4",
+        "comp_brg_temp_5",
+        "comp_brg_temp_6",
+        "comp_brg_temp_7",
+        "gbx_brg_temp_3",
+        "gbx_brg_temp_4",
+        "gen_brg_temp_2",
+        "gen_brg_temp_1",
+        "gbx_brg_temp_8",
+        "gbx_brg_temp_7",
+        "gbx_brg_temp_6",
+        "gbx_brg_temp_5",
+        "comp_brg_temp_8",
+        "comp_brg_temp_2",
+        "gen_temp_1",
+        "gen_temp_2",
+        "gen_temp_3",
+        "gen_temp_4",
+        "gen_temp_5",
+        "gen_temp_6",
+        "gen_temp_7",
+        "gen_temp_8",
+        "gen_temp_9",
+        "gen_cold_air_temp_1",
+        "gen_cold_air_temp_2",
+        "gen_hot_air_temp_1",
+        "gen_hot_air_temp_2",
+        "gen_hot_air_temp_3",
+        "flame_int_1",
+        "flame_int_2",
+        "flame_int_3",
+        "flame_int_4"
+      ],
+      "excluded_input_variables": [
+        "inj_ratio",
+        "compr_ratio_limit",
+        "turb_corr_speed"
+      ],
+      "input_preprocessing": {
+        "source_scale": "physical_processed_v1_units",
+        "processed_v1_rules": {
+          "exclude_variables": [
+            "inj_ratio",
+            "compr_ratio_limit",
+            "turb_corr_speed"
+          ],
+          "negative_to_nan": [
+            "gen_freq",
+            "sys_volt",
+            "turb_speed",
+            "turb_proc_speed"
+          ],
+          "small_negative_to_zero": {
+            "diesel_inj_q": {
+              "tolerance": 0.001,
+              "larger_negative_action": "set_nan"
+            }
+          },
+          "preserve_negative_values": [
+            "gen_act_pwr",
+            "gen_react_pwr",
+            "amb_temp",
+            "gen_disch_press",
+            "compr_ratio",
+            "turb_disch_temp",
+            "gen_disch_press_1",
+            "gen_disch_press_2",
+            "gen_disch_press_3",
+            "turb_disch_temp_1",
+            "turb_disch_temp_2",
+            "turb_disch_temp_3",
+            "water_inj_air_q",
+            "gen_brg_temp_2",
+            "gen_brg_temp_1",
+            "gen_temp_1",
+            "gen_temp_2",
+            "gen_temp_3",
+            "gen_temp_4",
+            "gen_temp_5",
+            "gen_temp_6",
+            "gen_temp_7",
+            "gen_temp_8",
+            "gen_temp_9",
+            "gen_hot_air_temp_3",
+            "flame_int_1",
+            "flame_int_2",
+            "flame_int_3",
+            "flame_int_4"
+          ],
+          "positive_outlier_policy": "reviewed_in_eda_not_modified",
+          "live_missing_value_policy": "use_saved_imputer_from_pca_artifact_after_scaling",
+          "historical_missing_value_policy": "time_interpolation_then_median"
+        },
+        "scaling": {
+          "method": "StandardScaler",
+          "artifact_path": "models/anomaly/broad_monitoring_standard_scaler.pkl",
+          "fit_source_dataset": "TG_dataset_processed_v1.parquet",
+          "scaled_dataset": "TG_dataset_broad_monitoring_scaled_zscore_v1.parquet",
+          "manual_scaling": false
+        }
+      },
+      "score": {
+        "formula": "mean(square(X_scaled_imputed - pca.inverse_transform(pca.transform(X_scaled_imputed))), axis=1)",
+        "score_field": "anomaly_score",
+        "label_field": "anomaly_label",
+        "method_field": "anomaly_method"
+      },
+      "thresholds": {
+        "pca_reconstruction_error": {
+          "warning_percentile": 95,
+          "anomaly_percentile": 99,
+          "warning_threshold": 0.1008388616414704,
+          "anomaly_threshold": 0.32910166077828695,
+          "reference_n_rows": 392940,
+          "pca_n_components": 7,
+          "pca_explained_variance_ratio_sum": 0.9529283203158087
+        },
+        "centroid_distance": {
+          "warning_percentile": 95,
+          "anomaly_percentile": 99,
+          "warning_threshold": 1.848673748112693,
+          "anomaly_threshold": 2.1656412982221567,
+          "reference_n_rows": 392940
+        },
+        "pca95_centroid_distance": {
+          "warning_percentile": 95,
+          "anomaly_percentile": 99,
+          "warning_threshold": 4.593205400169183,
+          "anomaly_threshold": 5.327388024078339,
+          "reference_n_rows": 392940,
+          "note": "Auxiliary PCA95 method, not the primary APP method."
+        }
+      },
+      "classification": {
+        "ok_if": "score < warning_threshold",
+        "warning_if": "warning_threshold <= score < anomaly_threshold",
+        "anomaly_if": "score >= anomaly_threshold"
+      },
+      "context_fields": [
+        "predicted_operational_state",
+        "load_level_context"
+      ],
+      "methodological_limits": [
+        "WARNING/ANOMALY indicate statistical deviation, not certified failure.",
+        "Compare anomaly scores with operational state context.",
+        "Live interpolation cannot exactly reproduce historical time_interpolation_then_median for isolated records."
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+project:
+  name: "Gas Turbine IA and Big Data"
+  phase: "general_dataset_transformation"
+  version: "v1"
+  timezone: "Atlantic/Canary"
+
+paths:
+  gold_clean_input: "TurbinaGas_DataLake/04_gold/final_clean/current/TG_dataset_clean_current.parquet"
+  sensor_dictionary: "metadata/tag_dictionary.csv"
+  final_processed_root: "TurbinaGas_DataLake/04_gold/final_processed"
+  current_dir: "TurbinaGas_DataLake/04_gold/final_processed/current"
+  backup_dir: "TurbinaGas_DataLake/04_gold/final_processed/backup"
+  versions_dir: "TurbinaGas_DataLake/04_gold/final_processed/versions"
+  model_ready_dir: "TurbinaGas_DataLake/04_gold/final_processed/model_ready"
+  logs_dir: "TurbinaGas_DataLake/06_logs/transformation"
+
+files:
+  output_current: "TG_dataset_processed_v1.parquet"
+  output_backup: "TG_dataset_processed_v1_backup.parquet"
+  output_version_prefix: "TG_dataset_processed_v"
+  main_log: "log_transform_processed_v1.csv"
+  detail_log: "log_transform_rules_detail.csv"
+
+parquet:
+  engine: "pyarrow"
+  compression: "snappy"
+
+columns:
+  timestamp_column: "timestamp_utc"
+  local_timestamp_column: "timestamp_local"
+  variable_name_column: "variable_name"
+  sensor_id_column: "sensor_id"
+  physical_quantity_column: "physical_quantity"
+
+excluded_variables:
+  variable_names:
+    - "inj_ratio"
+    - "compr_ratio_limit"
+    - "turb_corr_speed"
+
+preserved_calculated_variables:
+  variable_names:
+    - "compr_ratio"
+
+negative_value_rules:
+  enabled: true
+  use_sensor_dictionary_physical_quantity: true
+  # Criterio conservador derivado del EDA:
+  # solo se corrigen magnitudes con pocos negativos y alta sospecha fisica.
+  set_negative_to_nan_quantities:
+    - "frequency"
+    - "voltage"
+    - "speed"
+    - "vibration"
+  preserve_negative_quantities:
+    - "active_power"
+    - "reactive_power"
+    - "temperature"
+    - "pressure"
+    - "flow"
+    - "compression_ratio"
+    - "ratio"
+    - "flame_intensity"
+  preserve_negative_variable_names:
+    - "amb_temp"
+    - "compr_ratio"
+    - "water_inj_air_q"
+  flow_variable_rules:
+    diesel_inj_q:
+      tolerance: 0.001
+      small_negative_action: "set_to_zero"
+      large_negative_action: "set_to_nan"
+
+positive_outliers:
+  handle_positive_outliers: false
+  strategy: "none"
+  policy: "reviewed_in_eda_not_modified"
+  rationale: "Positive outliers were reviewed in the EDA and are not corrected globally because they may reflect different operating states."
+
+missing_values:
+  enabled: true
+  method: "time_interpolation_then_median"
+  interpolation_limit_minutes: 5
+  fallback_strategy: "median"
+  interpolate_only_numeric: true
+  limit_area: "inside"
+  max_null_percentage_for_imputation: 1.0
+  apply_median_only_if_nulls_remain: true
+
+sampling:
+  enabled: true
+  interval_minutes: 1
+  add_interval_to_filename_if_not_default: true
+
+backup:
+  enabled: true
+  create_backup: true
+  create_version: true
+  max_versions_to_keep: 3
+
+validation:
+  validate_input_exists: true
+  validate_dictionary_exists: true
+  validate_output_readback: true
+  require_non_empty_dataset: true
+  preserve_row_count: true
+  require_timestamp_sorted: true
+  check_excluded_columns_removed: true
+  check_parquet_compression_metadata: true
+
+logging:
+  enabled: true
+  console_output: true
+  save_main_log: true
+  save_detail_log: true

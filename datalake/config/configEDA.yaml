@@ -1,0 +1,171 @@
+project:
+  module_name: "EDA"
+  description: "Analisis exploratorio reproducible del dataset Gold Clean de TurbinaGas"
+  timezone: "Atlantic/Canary"
+
+paths:
+  gold_clean_source: "TurbinaGas_DataLake/04_gold/final_clean/current/TG_dataset_clean_current.parquet"
+  sensor_dictionary: "metadata/tag_dictionary.csv"
+  eda_root: "analysis/eda"
+  data: "analysis/eda/data"
+  results: "analysis/eda/results"
+  figures: "analysis/eda/figures"
+  reports: "analysis/eda/reports"
+  logs: "analysis/eda/logs"
+  scripts: "analysis/eda/scripts"
+
+files:
+  eda_dataset: "TG_dataset_eda.parquet"
+  dataset_overview: "dataset_overview.csv"
+  sensor_dictionary_validation: "sensor_dictionary_validation.csv"
+  columns_profile: "columns_profile.csv"
+  monthly_statistics: "monthly_statistics.csv"
+  time_coverage_by_month: "time_coverage_by_month.csv"
+  gaps_profile: "gaps_profile.csv"
+  nulls_by_sensor: "nulls_by_sensor.csv"
+  sensor_quality_score: "sensor_quality_score.csv"
+  statistical_dominance_ranking: "statistical_dominance_ranking.csv"
+  operational_priority_ranking: "operational_priority_ranking.csv"
+  correlation_matrix_pearson: "correlation_matrix_pearson.csv"
+  correlation_matrix_spearman: "correlation_matrix_spearman.csv"
+  correlation_strong_pairs_pearson: "correlation_strong_pairs_pearson.csv"
+  correlation_strong_pairs_spearman: "correlation_strong_pairs_spearman.csv"
+  variable_clusters: "variable_clusters.csv"
+  redundancy_groups: "redundancy_groups.csv"
+  pca_explained_variance: "pca_explained_variance.csv"
+  pca_loadings: "pca_loadings.csv"
+  operational_state_summary: "operational_state_summary.csv"
+  operational_state_by_month: "operational_state_by_month.csv"
+  operational_state_timeseries_sample: "operational_state_timeseries_sample.csv"
+  outlier_summary_by_sensor: "outlier_summary_by_sensor.csv"
+  monthly_drift_summary: "monthly_drift_summary.csv"
+  family_quality_summary: "family_quality_summary.csv"
+  quantity_quality_summary: "quantity_quality_summary.csv"
+  family_correlation_summary: "family_correlation_summary.csv"
+  modeling_recommendations: "modeling_recommendations.csv"
+  eda_report: "eda_report.txt"
+  eda_report_docx: "eda_report.docx"
+  execution_log: "eda_execution.log"
+  generate_report_log: "generate_eda_report.log"
+  generate_docx_log: "generate_eda_docx.log"
+
+eda:
+  preferred_timestamp_column: "timestamp_utc"
+  secondary_timestamp_column: "timestamp_local"
+  source_period_column: "source_period"
+  expected_frequency_minutes: 1
+  filter_max_date_enabled: false
+  filter_max_date: "2026-05-01"
+  strong_correlation_threshold: 0.85
+  max_heatmap_variables: 20
+  dominant_series_top_n: 8
+  min_valid_ratio_for_correlation: 0.80
+  gap_minor_max_minutes: 10
+  gap_warning_max_minutes: 60
+  coverage_ok_threshold: 99.0
+  coverage_incomplete_threshold: 95.0
+  coverage_critical_threshold: 90.0
+  parquet_compression_codec: "snappy"
+  outlier_iqr_multiplier: 1.5
+  extreme_ratio_threshold: 5.0
+  std_iqr_warning_ratio: 10.0
+  pca_max_rows: 150000
+  pca_projection_max_points: 10000
+  pca_random_state: 42
+  dendrogram_distance_threshold: 0.30
+  redundancy_abs_corr_threshold: 0.95
+  drift_relative_threshold: 0.20
+  drift_iqr_threshold_multiplier: 1.0
+  state_sample_rows: 5000
+  result_paths_relative_in_report: true
+  gold_ends_target_period: "2026-04"
+
+dictionary:
+  required_columns:
+    - "sensor_id"
+    - "variable_name"
+    - "description"
+    - "operational_family"
+    - "physical_quantity"
+    - "unit"
+    - "variable_type"
+    - "is_calculated"
+    - "operational_importance"
+    - "use_in_eda"
+    - "use_in_modeling"
+    - "modeling_role"
+    - "notes"
+  required_metadata_fields:
+    - "sensor_id"
+    - "variable_name"
+    - "description"
+    - "operational_family"
+    - "physical_quantity"
+    - "unit"
+
+figures:
+  records_by_month: "01_records_by_month.png"
+  time_coverage_by_month: "02_time_coverage_by_month.png"
+  nulls_top20: "03_nulls_top20.png"
+  dominant_sensors_timeseries: "04_dominant_sensors_timeseries.png"
+  generator_active_power_timeseries: "05_generator_active_power_timeseries.png"
+  air_fuel_power_timeseries: "06_air_fuel_power_timeseries.png"
+  correlation_heatmap_top_variables: "07_correlation_heatmap_top_variables.png"
+  monthly_boxplots_key_variables: "08_monthly_boxplots_key_variables.png"
+  spearman_correlation_heatmap_top_variables: "09_spearman_correlation_heatmap_top_variables.png"
+  variable_dendrogram: "10_variable_dendrogram.png"
+  variable_clustered_correlation_heatmap: "11_variable_clustered_correlation_heatmap.png"
+  pca_explained_variance: "12_pca_explained_variance.png"
+  pca_projection_operational_state: "13_pca_projection_operational_state.png"
+  operational_state_distribution: "14_operational_state_distribution.png"
+  operational_state_by_month: "15_operational_state_by_month.png"
+  sensor_quality_score_top_review: "16_sensor_quality_score_top_review.png"
+  outlier_summary_top20: "17_outlier_summary_top20.png"
+  monthly_drift_top_sensors: "18_monthly_drift_top_sensors.png"
+  key_variables:
+    - "gen_act_pwr"
+    - "gen_freq"
+    - "sys_volt"
+    - "air_q"
+    - "diesel_inj_q"
+    - "turb_speed"
+    - "turb_disch_temp"
+
+operational_state:
+  stopped_power_mw: 1.0
+  stopped_speed_rpm: 100.0
+  running_speed_rpm: 1000.0
+  running_freq_hz: 40.0
+  transient_power_delta_quantile: 0.95
+
+docx:
+  font_name: "Arial"
+  font_size_pt: 10
+  page_size: "A4"
+  margin_cm: 2
+  max_figure_width_cm: 16
+  include_figures: true
+  figure_order:
+    - "01_records_by_month.png"
+    - "02_time_coverage_by_month.png"
+    - "03_nulls_top20.png"
+    - "04_dominant_sensors_timeseries.png"
+    - "05_generator_active_power_timeseries.png"
+    - "06_air_fuel_power_timeseries.png"
+    - "07_correlation_heatmap_top_variables.png"
+    - "08_monthly_boxplots_key_variables.png"
+    - "09_spearman_correlation_heatmap_top_variables.png"
+    - "10_variable_dendrogram.png"
+    - "11_variable_clustered_correlation_heatmap.png"
+    - "12_pca_explained_variance.png"
+    - "13_pca_projection_operational_state.png"
+    - "14_operational_state_distribution.png"
+    - "15_operational_state_by_month.png"
+    - "16_sensor_quality_score_top_review.png"
+    - "17_outlier_summary_top20.png"
+    - "18_monthly_drift_top_sensors.png"
+
+logging:
+  level: "INFO"
+  console_output: true
+  file_output: true

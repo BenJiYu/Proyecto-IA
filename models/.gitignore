@@ -1,0 +1,35 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Variables de entorno
+.env
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Datos y salidas pesadas
+data/*
+outputs/*
+*.parquet
+*.csv
+*.xlsx
+*.xls
+*.joblib
+*.pkl
+*.zip
+
+# Permitir conservar carpetas vacias si se anaden .gitkeep
+!data/.gitkeep
+!outputs/.gitkeep

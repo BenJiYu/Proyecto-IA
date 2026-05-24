@@ -1,0 +1,17 @@
+{
+  "host": "127.0.0.1",
+  "port": 8001,
+  "separator": ";",
+  "decimal_separator": ",",
+  "tag_schema_path": "config/tag_schema.json",
+  "tag_dictionary_path": "data/metadata/tag_dictionary.csv",
+  "tag_order_path": "data/metadata/tag_order.csv",
+  "raw_csv_path": "data/raw/server_raw_dataset.csv",
+  "reception_log_path": "logs/server_reception_log.csv",
+  "inference_log_path": "logs/server_inference_log.csv",
+  "structured_buffer_size": 60,
+  "update_products_after_ingest": true,
+  "products_dir": "data/products",
+  "digital_twin_enabled": true,
+  "digital_twin_dir": "models/digital_twin"
+}

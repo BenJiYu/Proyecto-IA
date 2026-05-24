@@ -1,0 +1,73 @@
+﻿sensor_id,variable_name,description,operational_family,physical_quantity,unit,variable_type,is_calculated,operational_importance,use_in_eda,use_in_modeling,modeling_role,notes
+\\PI-BRRC-S1\BRRC02_TG5_CTIM,amb_temp,Temperatura ambiente,ambient,temperature,°C,continuous,False,low,True,True,feature,Context variable for operating conditions
+\\PI-BRRC-S1\BRRC0205AVR10UA147,exciter_curr,Intensidad excitatriz,excitation,current,A,continuous,False,medium,True,True,feature,Relevant electrical excitation variable
+\\PI-BRRC-S1\BRRC0205M-DVAROUTET15Q,gen_react_pwr,Potencia reactiva generador,electrical,reactive_power,MVAR,continuous,False,medium,True,True,feature,Useful electrical operating variable
+\\PI-BRRC-S1\BRRC0205M-DWATTOUTET14P,gen_act_pwr,Potencia activa generador,electrical,active_power,MW,continuous,False,high,True,True,target_candidate,Key variable for load and operating state
+\\PI-BRRC-S1\BRRC0205M-SVLOUTET12L,sys_volt,Tensión sistema,system_electrical,voltage,kV,continuous,False,medium,True,True,reference,Grid/system electrical reference
+\\PI-BRRC-S1\BRRC02TG5_AFQ,air_q,Caudal aire,air,flow,kg/s,continuous,False,high,True,True,feature,Key variable related to combustion and load
+\\PI-BRRC-S1\BRRC02TG5_BB1,turb_vib_1,Vibración turbina 1,turbine,vibration,mm/s,continuous,False,high,True,True,feature,Useful for mechanical anomaly detection
+\\PI-BRRC-S1\BRRC02TG5_BB10,gen_vib_1,Vibración generador 1,generator,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for generator vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BB11,gen_vib_2,Vibración generador 2,generator,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for generator vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BB12,gen_vib_3,Vibración generador 3,generator,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for generator vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BB13,gen_vib_4,Vibración generador 4,generator,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for generator vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BB2,turb_vib_2,Vibración turbina 2,turbine,vibration,mm/s,continuous,False,high,True,True,feature,Useful for mechanical anomaly detection
+\\PI-BRRC-S1\BRRC02TG5_BB4,turb_vib_3,Vibración turbina 3,turbine,vibration,mm/s,continuous,False,high,True,True,feature,Useful for mechanical anomaly detection
+\\PI-BRRC-S1\BRRC02TG5_BB5,turb_vib_4,Vibración turbina 4,turbine,vibration,mm/s,continuous,False,high,True,True,feature,Useful for mechanical anomaly detection
+\\PI-BRRC-S1\BRRC02TG5_BB7,gbx_vib_1,Vibración reductora 1,gearbox,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for gearbox vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BB8,gbx_vib_2,Vibración reductora 2,gearbox,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for gearbox vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BB9,gbx_vib_3,Vibración reductora 3,gearbox,vibration,mm/s,continuous,False,medium,True,True,feature,Useful for gearbox vibration monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTGJ1_1,gen_brg_temp_1,Temperatura cojinete generador 1,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTGJ2_1,gen_brg_temp_2,Temperatura cojinete generador 2,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTJ1_1,comp_brg_temp_3,Temperatura cojinete compresor 3,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTJ1_2,comp_brg_temp_4,Temperatura cojinete compresor 4,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTJ2_1,comp_brg_temp_5,Temperatura cojinete compresor 5,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTJ2_2,comp_brg_temp_6,Temperatura cojinete compresor 6,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGB1_1,gbx_brg_temp_1,Temperatura cojinete reductora 1,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGB1_2,gbx_brg_temp_2,Temperatura cojinete reductora 2,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGB2_1,gbx_brg_temp_3,Temperatura cojinete reductora 3,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGB2_2,gbx_brg_temp_4,Temperatura cojinete reductora 4,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGP1_1,gbx_brg_temp_5,Temperatura cojinete reductora 5,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGP1_2,gbx_brg_temp_6,Temperatura cojinete reductora 6,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGP2_1,gbx_brg_temp_7,Temperatura cojinete reductora 7,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTRGP2_2,gbx_brg_temp_8,Temperatura cojinete reductora 8,gearbox,temperature,°C,continuous,False,medium,True,True,feature,Useful for gearbox bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTTA1_12,comp_brg_temp_2,Temperatura cojinete compresor 2,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTTA1_6,comp_brg_temp_1,Temperatura cojinete compresor 1,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTTI1_4,comp_brg_temp_7,Temperatura cojinete compresor 7,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_BTTI1_8,comp_brg_temp_8,Temperatura cojinete compresor 8,compressor,temperature,°C,continuous,False,medium,True,True,feature,Useful for compressor bearing thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_CPD,gen_disch_press,Presión descarga generador,generator,pressure,bar,continuous,False,high,True,True,feature,Relevant pressure variable linked to operating condition
+\\PI-BRRC-S1\BRRC02TG5_CPD1A,gen_disch_press_1,Presión descarga generador 1,generator,pressure,bar,continuous,False,high,True,True,feature,Relevant pressure variable linked to operating condition
+\\PI-BRRC-S1\BRRC02TG5_CPD1B,gen_disch_press_2,Presión descarga generador 2,generator,pressure,bar,continuous,False,high,True,True,feature,Relevant pressure variable linked to operating condition
+\\PI-BRRC-S1\BRRC02TG5_CPD1C,gen_disch_press_3,Presión descarga generador 3,generator,pressure,bar,continuous,False,high,True,True,feature,Relevant pressure variable linked to operating condition
+\\PI-BRRC-S1\BRRC02TG5_CPR,compr_ratio,Ratio de compresión,compressor,compression_ratio,1,continuous,True,high,True,True,feature,Calculated variable relevant to compressor operating condition
+\\PI-BRRC-S1\BRRC02TG5_CPRLIM,compr_ratio_limit,Límite ratio compresión,compressor,compression_ratio,1,continuous,True,medium,True,True,reference,Calculated or control limit reference
+\\PI-BRRC-S1\BRRC02TG5_CTDA,turb_disch_temp,Temperatura de descarga turbina,turbine,temperature,°C,continuous,False,high,True,True,feature,Key thermal variable for turbine operating condition
+\\PI-BRRC-S1\BRRC02TG5_CTDA1,turb_disch_temp_1,Temperatura de descarga turbina 1,turbine,temperature,°C,continuous,False,high,True,True,feature,Key thermal variable for turbine operating condition
+\\PI-BRRC-S1\BRRC02TG5_CTDA2,turb_disch_temp_2,Temperatura de descarga turbina 2,turbine,temperature,°C,continuous,False,high,True,True,feature,Key thermal variable for turbine operating condition
+\\PI-BRRC-S1\BRRC02TG5_CTDA3,turb_disch_temp_3,Temperatura de descarga turbina 3,turbine,temperature,°C,continuous,False,high,True,True,feature,Key thermal variable for turbine operating condition
+\\PI-BRRC-S1\BRRC02TG5_DF,gen_freq,Frecuencia generador,electrical,frequency,Hz,continuous,False,high,True,True,reference,Key electrical stability variable
+\\PI-BRRC-S1\BRRC02TG5_DTGGC10,gen_cold_air_temp_1,Temperatura generador aire frío 1,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator cooling analysis
+\\PI-BRRC-S1\BRRC02TG5_DTGGC11,gen_cold_air_temp_2,Temperatura generador aire frío 2,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator cooling analysis
+\\PI-BRRC-S1\BRRC02TG5_DTGGH20,gen_hot_air_temp_3,Temperatura generador aire caliente 3,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator cooling analysis
+\\PI-BRRC-S1\BRRC02TG5_DTGGH28,gen_hot_air_temp_1,Temperatura generador aire caliente 1,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator cooling analysis
+\\PI-BRRC-S1\BRRC02TG5_DTGGH29,gen_hot_air_temp_2,Temperatura generador aire caliente 2,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator cooling analysis
+\\PI-BRRC-S1\BRRC02TG5_DTGSA34,gen_temp_7,Temperatura generador 7,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSA35,gen_temp_8,Temperatura generador 8,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSA36,gen_temp_9,Temperatura generador 9,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSA4,gen_temp_4,Temperatura generador 4,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSA5,gen_temp_5,Temperatura generador 5,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSA6,gen_temp_6,Temperatura generador 6,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSF1,gen_temp_1,Temperatura generador 1,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSF2,gen_temp_2,Temperatura generador 2,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DTGSF3,gen_temp_3,Temperatura generador 3,generator,temperature,°C,continuous,False,medium,True,True,feature,Useful for generator thermal monitoring
+\\PI-BRRC-S1\BRRC02TG5_DVX,gen_volt,Tensión generador,electrical,voltage,kV,continuous,False,high,True,True,reference,Key electrical operating variable
+\\PI-BRRC-S1\BRRC02TG5_FD_INTENS_1,flame_int_1,Intensidad llama 1,combustion,flame_intensity,%,continuous,False,medium,True,True,feature,Useful for combustion stability analysis
+\\PI-BRRC-S1\BRRC02TG5_FD_INTENS_2,flame_int_2,Intensidad llama 2,combustion,flame_intensity,%,continuous,False,medium,True,True,feature,Useful for combustion stability analysis
+\\PI-BRRC-S1\BRRC02TG5_FD_INTENS_3,flame_int_3,Intensidad llama 3,combustion,flame_intensity,%,continuous,False,medium,True,True,feature,Useful for combustion stability analysis
+\\PI-BRRC-S1\BRRC02TG5_FD_INTENS_4,flame_int_4,Intensidad llama 4,combustion,flame_intensity,%,continuous,False,medium,True,True,feature,Useful for combustion stability analysis
+\\PI-BRRC-S1\BRRC02TG5_FQLM1,diesel_inj_q,Caudal GO inyección,fuel,flow,kg/s,continuous,False,high,True,True,feature,Key variable related to fuel injection
+\\PI-BRRC-S1\BRRC02TG5_SFL1,sys_freq,Frecuencia sistema,system_electrical,frequency,Hz,continuous,False,high,True,True,reference,Grid/system electrical reference
+\\PI-BRRC-S1\BRRC02TG5_TNH_V,turb_speed,Revoluciones turbina,turbine,speed,rpm,continuous,False,high,True,True,state_indicator,Key variable to identify operating state
+\\PI-BRRC-S1\BRRC02TG5_TNHCOR,turb_corr_speed,Velocidad turbina corregida,turbine,speed,%,continuous,True,high,True,True,feature,Calculated speed variable corrected by operating conditions
+\\PI-BRRC-S1\BRRC02TG5_WQ,water_inj_air_q,Caudal aire agua inyección,injection,flow,kg/s,continuous,False,medium,True,True,feature,Useful variable for injection system analysis
+\\PI-BRRC-S1\BRRC0TG5_WXJ,inj_ratio,Ratio de inyección,injection,ratio,1,continuous,True,medium,True,True,feature,Calculated injection ratio
+\\PI-BRRC-S1\BRRC0205M-TNHOUTET01S,turb_proc_speed,Velocidad turbina procesada,turbine,speed,%,continuous,True,high,True,True,feature,Calculated speed variable corrected by operating conditions

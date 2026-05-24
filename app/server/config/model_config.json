@@ -1,0 +1,35 @@
+{
+  "load_models_on_startup": true,
+  "model_sklearn_version": "1.8.0",
+  "runtime_config_path": "config/model_runtime_config.json",
+  "models": {
+    "operational_state": {
+      "enabled": true,
+      "path": "models/operational_state/random_forest_operational_state.joblib",
+      "type": "RandomForestClassifier",
+      "output_field": "predicted_operational_state"
+    },
+    "power_regression": {
+      "enabled": true,
+      "path": "models/power_regression/final_power_regression_model.joblib",
+      "type": "LinearRegressionPipeline",
+      "output_field": "expected_gen_act_pwr"
+    },
+    "anomaly_pca": {
+      "enabled": true,
+      "path": "models/anomaly/pca_reconstruction_model.joblib",
+      "type": "PCAReconstruction"
+    },
+    "anomaly_scaler": {
+      "enabled": true,
+      "path": "models/anomaly/broad_monitoring_standard_scaler.pkl",
+      "type": "StandardScaler"
+    },
+    "anomaly_centroid": {
+      "enabled": true,
+      "path": "models/anomaly/centroid_reference.joblib",
+      "type": "CentroidReference"
+    }
+  },
+  "missing_model_policy": "controlled_fallback"
+}

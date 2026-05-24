@@ -1,0 +1,659 @@
+{
+  "timestamp_column": "timestamp_utc",
+  "source": "server/data/metadata/tag_order.csv",
+  "separator": ";",
+  "decimal_separator": ",",
+  "field_count": 72,
+  "tags": [
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB4",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB5",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB7",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB8",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB9",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB10",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB11",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB12",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BB13",
+    "\\\\PI-BRRC-S1\\BRRC0205M-DWATTOUTET14P",
+    "\\\\PI-BRRC-S1\\BRRC0205M-DVAROUTET15Q",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DF",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DVX",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_SFL1",
+    "\\\\PI-BRRC-S1\\BRRC0205M-SVLOUTET12L",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_AFQ",
+    "\\\\PI-BRRC-S1\\BRRC02_TG5_CTIM",
+    "\\\\PI-BRRC-S1\\BRRC0205AVR10UA147",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CPD",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CPR",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CPRLIM",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CPD1A",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CPD1B",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CPD1C",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA3",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_WQ",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_FQLM1",
+    "\\\\PI-BRRC-S1\\BRRC0TG5_WXJ",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_TNH_V",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_TNHCOR",
+    "\\\\PI-BRRC-S1\\BRRC0205M-TNHOUTET01S",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB1_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB1_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTTA1_6",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ1_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ1_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ2_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ2_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTTI1_4",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB2_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB2_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTGJ2_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTGJ1_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP2_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP2_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP1_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP1_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTTI1_8",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_BTTA1_12",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSF1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSF2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSF3",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA4",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA5",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA6",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA34",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA35",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA36",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGC10",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGC11",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGH28",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGH29",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGH20",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_1",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_2",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_3",
+    "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_4"
+  ],
+  "tag_metadata": [
+    {
+      "position": 1,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB1",
+      "variable_name": "turb_vib_1",
+      "description": "Vibración turbina 1",
+      "operational_family": "turbine",
+      "unit": "mm/s"
+    },
+    {
+      "position": 2,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB2",
+      "variable_name": "turb_vib_2",
+      "description": "Vibración turbina 2",
+      "operational_family": "turbine",
+      "unit": "mm/s"
+    },
+    {
+      "position": 3,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB4",
+      "variable_name": "turb_vib_3",
+      "description": "Vibración turbina 3",
+      "operational_family": "turbine",
+      "unit": "mm/s"
+    },
+    {
+      "position": 4,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB5",
+      "variable_name": "turb_vib_4",
+      "description": "Vibración turbina 4",
+      "operational_family": "turbine",
+      "unit": "mm/s"
+    },
+    {
+      "position": 5,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB7",
+      "variable_name": "gbx_vib_1",
+      "description": "Vibración reductora 1",
+      "operational_family": "gearbox",
+      "unit": "mm/s"
+    },
+    {
+      "position": 6,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB8",
+      "variable_name": "gbx_vib_2",
+      "description": "Vibración reductora 2",
+      "operational_family": "gearbox",
+      "unit": "mm/s"
+    },
+    {
+      "position": 7,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB9",
+      "variable_name": "gbx_vib_3",
+      "description": "Vibración reductora 3",
+      "operational_family": "gearbox",
+      "unit": "mm/s"
+    },
+    {
+      "position": 8,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB10",
+      "variable_name": "gen_vib_1",
+      "description": "Vibración generador 1",
+      "operational_family": "generator",
+      "unit": "mm/s"
+    },
+    {
+      "position": 9,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB11",
+      "variable_name": "gen_vib_2",
+      "description": "Vibración generador 2",
+      "operational_family": "generator",
+      "unit": "mm/s"
+    },
+    {
+      "position": 10,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB12",
+      "variable_name": "gen_vib_3",
+      "description": "Vibración generador 3",
+      "operational_family": "generator",
+      "unit": "mm/s"
+    },
+    {
+      "position": 11,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BB13",
+      "variable_name": "gen_vib_4",
+      "description": "Vibración generador 4",
+      "operational_family": "generator",
+      "unit": "mm/s"
+    },
+    {
+      "position": 12,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC0205M-DWATTOUTET14P",
+      "variable_name": "gen_act_pwr",
+      "description": "Potencia activa generador",
+      "operational_family": "electrical",
+      "unit": "MW"
+    },
+    {
+      "position": 13,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC0205M-DVAROUTET15Q",
+      "variable_name": "gen_react_pwr",
+      "description": "Potencia reactiva generador",
+      "operational_family": "electrical",
+      "unit": "MVAR"
+    },
+    {
+      "position": 14,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DF",
+      "variable_name": "gen_freq",
+      "description": "Frecuencia generador",
+      "operational_family": "electrical",
+      "unit": "Hz"
+    },
+    {
+      "position": 15,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DVX",
+      "variable_name": "gen_volt",
+      "description": "Tensión generador",
+      "operational_family": "electrical",
+      "unit": "kV"
+    },
+    {
+      "position": 16,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_SFL1",
+      "variable_name": "sys_freq",
+      "description": "Frecuencia sistema",
+      "operational_family": "system_electrical",
+      "unit": "Hz"
+    },
+    {
+      "position": 17,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC0205M-SVLOUTET12L",
+      "variable_name": "sys_volt",
+      "description": "Tensión sistema",
+      "operational_family": "system_electrical",
+      "unit": "kV"
+    },
+    {
+      "position": 18,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_AFQ",
+      "variable_name": "air_q",
+      "description": "Caudal aire",
+      "operational_family": "air",
+      "unit": "kg/s"
+    },
+    {
+      "position": 19,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02_TG5_CTIM",
+      "variable_name": "amb_temp",
+      "description": "Temperatura ambiente",
+      "operational_family": "ambient",
+      "unit": "°C"
+    },
+    {
+      "position": 20,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC0205AVR10UA147",
+      "variable_name": "exciter_curr",
+      "description": "Intensidad excitatriz",
+      "operational_family": "excitation",
+      "unit": "A"
+    },
+    {
+      "position": 21,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CPD",
+      "variable_name": "gen_disch_press",
+      "description": "Presión descarga generador",
+      "operational_family": "generator",
+      "unit": "bar"
+    },
+    {
+      "position": 22,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CPR",
+      "variable_name": "compr_ratio",
+      "description": "Ratio de compresión",
+      "operational_family": "compressor",
+      "unit": "1"
+    },
+    {
+      "position": 23,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA",
+      "variable_name": "turb_disch_temp",
+      "description": "Temperatura de descarga turbina",
+      "operational_family": "turbine",
+      "unit": "°C"
+    },
+    {
+      "position": 24,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CPRLIM",
+      "variable_name": "compr_ratio_limit",
+      "description": "Límite ratio compresión",
+      "operational_family": "compressor",
+      "unit": "1"
+    },
+    {
+      "position": 25,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CPD1A",
+      "variable_name": "gen_disch_press_1",
+      "description": "Presión descarga generador 1",
+      "operational_family": "generator",
+      "unit": "bar"
+    },
+    {
+      "position": 26,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CPD1B",
+      "variable_name": "gen_disch_press_2",
+      "description": "Presión descarga generador 2",
+      "operational_family": "generator",
+      "unit": "bar"
+    },
+    {
+      "position": 27,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CPD1C",
+      "variable_name": "gen_disch_press_3",
+      "description": "Presión descarga generador 3",
+      "operational_family": "generator",
+      "unit": "bar"
+    },
+    {
+      "position": 28,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA1",
+      "variable_name": "turb_disch_temp_1",
+      "description": "Temperatura de descarga turbina 1",
+      "operational_family": "turbine",
+      "unit": "°C"
+    },
+    {
+      "position": 29,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA2",
+      "variable_name": "turb_disch_temp_2",
+      "description": "Temperatura de descarga turbina 2",
+      "operational_family": "turbine",
+      "unit": "°C"
+    },
+    {
+      "position": 30,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_CTDA3",
+      "variable_name": "turb_disch_temp_3",
+      "description": "Temperatura de descarga turbina 3",
+      "operational_family": "turbine",
+      "unit": "°C"
+    },
+    {
+      "position": 31,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_WQ",
+      "variable_name": "water_inj_air_q",
+      "description": "Caudal aire agua inyección",
+      "operational_family": "injection",
+      "unit": "kg/s"
+    },
+    {
+      "position": 32,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_FQLM1",
+      "variable_name": "diesel_inj_q",
+      "description": "Caudal GO inyección",
+      "operational_family": "fuel",
+      "unit": "kg/s"
+    },
+    {
+      "position": 33,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC0TG5_WXJ",
+      "variable_name": "inj_ratio",
+      "description": "Ratio de inyección",
+      "operational_family": "injection",
+      "unit": "1"
+    },
+    {
+      "position": 34,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_TNH_V",
+      "variable_name": "turb_speed",
+      "description": "Revoluciones turbina",
+      "operational_family": "turbine",
+      "unit": "rpm"
+    },
+    {
+      "position": 35,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_TNHCOR",
+      "variable_name": "turb_corr_speed",
+      "description": "Velocidad turbina corregida",
+      "operational_family": "turbine",
+      "unit": "%"
+    },
+    {
+      "position": 36,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC0205M-TNHOUTET01S",
+      "variable_name": "turb_proc_speed",
+      "description": "Velocidad turbina procesada",
+      "operational_family": "turbine",
+      "unit": "%"
+    },
+    {
+      "position": 37,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB1_1",
+      "variable_name": "gbx_brg_temp_1",
+      "description": "Temperatura cojinete reductora 1",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 38,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB1_2",
+      "variable_name": "gbx_brg_temp_2",
+      "description": "Temperatura cojinete reductora 2",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 39,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTTA1_6",
+      "variable_name": "comp_brg_temp_1",
+      "description": "Temperatura cojinete compresor 1",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 40,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ1_1",
+      "variable_name": "comp_brg_temp_3",
+      "description": "Temperatura cojinete compresor 3",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 41,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ1_2",
+      "variable_name": "comp_brg_temp_4",
+      "description": "Temperatura cojinete compresor 4",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 42,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ2_1",
+      "variable_name": "comp_brg_temp_5",
+      "description": "Temperatura cojinete compresor 5",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 43,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTJ2_2",
+      "variable_name": "comp_brg_temp_6",
+      "description": "Temperatura cojinete compresor 6",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 44,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTTI1_4",
+      "variable_name": "comp_brg_temp_7",
+      "description": "Temperatura cojinete compresor 7",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 45,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB2_1",
+      "variable_name": "gbx_brg_temp_3",
+      "description": "Temperatura cojinete reductora 3",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 46,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGB2_2",
+      "variable_name": "gbx_brg_temp_4",
+      "description": "Temperatura cojinete reductora 4",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 47,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTGJ2_1",
+      "variable_name": "gen_brg_temp_2",
+      "description": "Temperatura cojinete generador 2",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 48,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTGJ1_1",
+      "variable_name": "gen_brg_temp_1",
+      "description": "Temperatura cojinete generador 1",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 49,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP2_2",
+      "variable_name": "gbx_brg_temp_8",
+      "description": "Temperatura cojinete reductora 8",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 50,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP2_1",
+      "variable_name": "gbx_brg_temp_7",
+      "description": "Temperatura cojinete reductora 7",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 51,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP1_2",
+      "variable_name": "gbx_brg_temp_6",
+      "description": "Temperatura cojinete reductora 6",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 52,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTRGP1_1",
+      "variable_name": "gbx_brg_temp_5",
+      "description": "Temperatura cojinete reductora 5",
+      "operational_family": "gearbox",
+      "unit": "°C"
+    },
+    {
+      "position": 53,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTTI1_8",
+      "variable_name": "comp_brg_temp_8",
+      "description": "Temperatura cojinete compresor 8",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 54,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_BTTA1_12",
+      "variable_name": "comp_brg_temp_2",
+      "description": "Temperatura cojinete compresor 2",
+      "operational_family": "compressor",
+      "unit": "°C"
+    },
+    {
+      "position": 55,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSF1",
+      "variable_name": "gen_temp_1",
+      "description": "Temperatura generador 1",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 56,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSF2",
+      "variable_name": "gen_temp_2",
+      "description": "Temperatura generador 2",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 57,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSF3",
+      "variable_name": "gen_temp_3",
+      "description": "Temperatura generador 3",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 58,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA4",
+      "variable_name": "gen_temp_4",
+      "description": "Temperatura generador 4",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 59,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA5",
+      "variable_name": "gen_temp_5",
+      "description": "Temperatura generador 5",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 60,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA6",
+      "variable_name": "gen_temp_6",
+      "description": "Temperatura generador 6",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 61,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA34",
+      "variable_name": "gen_temp_7",
+      "description": "Temperatura generador 7",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 62,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA35",
+      "variable_name": "gen_temp_8",
+      "description": "Temperatura generador 8",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 63,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGSA36",
+      "variable_name": "gen_temp_9",
+      "description": "Temperatura generador 9",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 64,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGC10",
+      "variable_name": "gen_cold_air_temp_1",
+      "description": "Temperatura generador aire frío 1",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 65,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGC11",
+      "variable_name": "gen_cold_air_temp_2",
+      "description": "Temperatura generador aire frío 2",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 66,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGH28",
+      "variable_name": "gen_hot_air_temp_1",
+      "description": "Temperatura generador aire caliente 1",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 67,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGH29",
+      "variable_name": "gen_hot_air_temp_2",
+      "description": "Temperatura generador aire caliente 2",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 68,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_DTGGH20",
+      "variable_name": "gen_hot_air_temp_3",
+      "description": "Temperatura generador aire caliente 3",
+      "operational_family": "generator",
+      "unit": "°C"
+    },
+    {
+      "position": 69,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_1",
+      "variable_name": "flame_int_1",
+      "description": "Intensidad llama 1",
+      "operational_family": "combustion",
+      "unit": "%"
+    },
+    {
+      "position": 70,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_2",
+      "variable_name": "flame_int_2",
+      "description": "Intensidad llama 2",
+      "operational_family": "combustion",
+      "unit": "%"
+    },
+    {
+      "position": 71,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_3",
+      "variable_name": "flame_int_3",
+      "description": "Intensidad llama 3",
+      "operational_family": "combustion",
+      "unit": "%"
+    },
+    {
+      "position": 72,
+      "sensor_id": "\\\\PI-BRRC-S1\\BRRC02TG5_FD_INTENS_4",
+      "variable_name": "flame_int_4",
+      "description": "Intensidad llama 4",
+      "operational_family": "combustion",
+      "unit": "%"
+    }
+  ]
+}

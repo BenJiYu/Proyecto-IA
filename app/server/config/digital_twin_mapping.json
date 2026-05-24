@@ -1,0 +1,318 @@
+{
+  "zones_order": [
+    "generator",
+    "gearbox",
+    "compressor",
+    "combustion",
+    "turbine",
+    "exhaust",
+    "others"
+  ],
+  "zone_labels": {
+    "generator": "Generador",
+    "gearbox": "Reductora",
+    "compressor": "Compresor",
+    "combustion": "Combustion",
+    "turbine": "Turbina",
+    "exhaust": "Gases",
+    "others": "Otros"
+  },
+  "tags": {
+    "gen_act_pwr": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "electrical",
+      "label": "Potencia activa",
+      "unit": "MW",
+      "display_order": 10
+    },
+    "gen_react_pwr": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "electrical",
+      "label": "Potencia reactiva",
+      "unit": "",
+      "display_order": 20
+    },
+    "gen_freq": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "electrical",
+      "label": "Frecuencia generador",
+      "unit": "Hz",
+      "display_order": 30
+    },
+    "gen_volt": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "electrical",
+      "label": "Tension generador",
+      "unit": "kV",
+      "display_order": 40
+    },
+    "exciter_curr": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "electrical",
+      "label": "Intensidad excitatriz",
+      "unit": "A",
+      "display_order": 50
+    },
+    "gen_brg_temp_mean": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "thermal",
+      "label": "Temp. cojinetes generador media",
+      "unit": "C",
+      "display_order": 60
+    },
+    "gen_brg_temp_max": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "thermal",
+      "label": "Temp. cojinetes generador max",
+      "unit": "C",
+      "display_order": 70
+    },
+    "gen_temp_mean": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "thermal",
+      "label": "Temp. generador media",
+      "unit": "C",
+      "display_order": 80
+    },
+    "gen_temp_max": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "thermal",
+      "label": "Temp. generador max",
+      "unit": "C",
+      "display_order": 90
+    },
+    "gen_vib_mean": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "vibration",
+      "label": "Vibracion generador media",
+      "unit": "mm/s",
+      "display_order": 100
+    },
+    "gen_vib_max": {
+      "zone": "generator",
+      "zone_label": "Generador",
+      "family": "vibration",
+      "label": "Vibracion generador max",
+      "unit": "mm/s",
+      "display_order": 110
+    },
+    "gbx_brg_temp_mean": {
+      "zone": "gearbox",
+      "zone_label": "Reductora",
+      "family": "thermal",
+      "label": "Temp. cojinetes reductora media",
+      "unit": "C",
+      "display_order": 10
+    },
+    "gbx_brg_temp_max": {
+      "zone": "gearbox",
+      "zone_label": "Reductora",
+      "family": "thermal",
+      "label": "Temp. cojinetes reductora max",
+      "unit": "C",
+      "display_order": 20
+    },
+    "gbx_vib_mean": {
+      "zone": "gearbox",
+      "zone_label": "Reductora",
+      "family": "vibration",
+      "label": "Vibracion reductora media",
+      "unit": "mm/s",
+      "display_order": 30
+    },
+    "gbx_vib_max": {
+      "zone": "gearbox",
+      "zone_label": "Reductora",
+      "family": "vibration",
+      "label": "Vibracion reductora max",
+      "unit": "mm/s",
+      "display_order": 40
+    },
+    "air_q": {
+      "zone": "compressor",
+      "zone_label": "Compresor",
+      "family": "flow",
+      "label": "Caudal aire",
+      "unit": "kg/s",
+      "display_order": 10
+    },
+    "compr_ratio": {
+      "zone": "compressor",
+      "zone_label": "Compresor",
+      "family": "performance",
+      "label": "Ratio compresion",
+      "unit": "",
+      "display_order": 20
+    },
+    "gen_disch_press": {
+      "zone": "compressor",
+      "zone_label": "Compresor",
+      "family": "pressure",
+      "label": "Presion descarga",
+      "unit": "bar",
+      "display_order": 30
+    },
+    "comp_brg_temp_mean": {
+      "zone": "compressor",
+      "zone_label": "Compresor",
+      "family": "thermal",
+      "label": "Temp. cojinetes compresor media",
+      "unit": "C",
+      "display_order": 40
+    },
+    "comp_brg_temp_max": {
+      "zone": "compressor",
+      "zone_label": "Compresor",
+      "family": "thermal",
+      "label": "Temp. cojinetes compresor max",
+      "unit": "C",
+      "display_order": 50
+    },
+    "diesel_inj_q": {
+      "zone": "combustion",
+      "zone_label": "Combustion",
+      "family": "flow",
+      "label": "Caudal GO inyeccion",
+      "unit": "kg/s",
+      "display_order": 10
+    },
+    "water_inj_air_q": {
+      "zone": "combustion",
+      "zone_label": "Combustion",
+      "family": "flow",
+      "label": "Caudal aire agua inyeccion",
+      "unit": "kg/s",
+      "display_order": 20
+    },
+    "flame_int_1": {
+      "zone": "combustion",
+      "zone_label": "Combustion",
+      "family": "combustion",
+      "label": "Intensidad llama 1",
+      "unit": "%",
+      "display_order": 30
+    },
+    "flame_int_2": {
+      "zone": "combustion",
+      "zone_label": "Combustion",
+      "family": "combustion",
+      "label": "Intensidad llama 2",
+      "unit": "%",
+      "display_order": 40
+    },
+    "flame_int_3": {
+      "zone": "combustion",
+      "zone_label": "Combustion",
+      "family": "combustion",
+      "label": "Intensidad llama 3",
+      "unit": "%",
+      "display_order": 50
+    },
+    "flame_int_4": {
+      "zone": "combustion",
+      "zone_label": "Combustion",
+      "family": "combustion",
+      "label": "Intensidad llama 4",
+      "unit": "%",
+      "display_order": 60
+    },
+    "turb_speed": {
+      "zone": "turbine",
+      "zone_label": "Turbina",
+      "family": "speed",
+      "label": "Revoluciones turbina",
+      "unit": "rpm",
+      "display_order": 10
+    },
+    "turb_vib_mean": {
+      "zone": "turbine",
+      "zone_label": "Turbina",
+      "family": "vibration",
+      "label": "Vibracion turbina media",
+      "unit": "mm/s",
+      "display_order": 20
+    },
+    "turb_vib_max": {
+      "zone": "turbine",
+      "zone_label": "Turbina",
+      "family": "vibration",
+      "label": "Vibracion turbina max",
+      "unit": "mm/s",
+      "display_order": 30
+    },
+    "overall_vib_mean": {
+      "zone": "turbine",
+      "zone_label": "Turbina",
+      "family": "vibration",
+      "label": "Vibracion global media",
+      "unit": "mm/s",
+      "display_order": 40
+    },
+    "overall_vib_max": {
+      "zone": "turbine",
+      "zone_label": "Turbina",
+      "family": "vibration",
+      "label": "Vibracion global max",
+      "unit": "mm/s",
+      "display_order": 50
+    },
+    "turb_disch_temp": {
+      "zone": "exhaust",
+      "zone_label": "Gases",
+      "family": "thermal",
+      "label": "Temp. gases escape",
+      "unit": "C",
+      "display_order": 10
+    },
+    "turb_disch_temp_mean": {
+      "zone": "exhaust",
+      "zone_label": "Gases",
+      "family": "thermal",
+      "label": "Temp. gases media",
+      "unit": "C",
+      "display_order": 20
+    },
+    "turb_disch_temp_max": {
+      "zone": "exhaust",
+      "zone_label": "Gases",
+      "family": "thermal",
+      "label": "Temp. gases max",
+      "unit": "C",
+      "display_order": 30
+    },
+    "sys_freq": {
+      "zone": "others",
+      "zone_label": "Otros",
+      "family": "system",
+      "label": "Frecuencia sistema",
+      "unit": "Hz",
+      "display_order": 10
+    },
+    "sys_volt": {
+      "zone": "others",
+      "zone_label": "Otros",
+      "family": "system",
+      "label": "Tension sistema",
+      "unit": "kV",
+      "display_order": 20
+    },
+    "amb_temp": {
+      "zone": "others",
+      "zone_label": "Otros",
+      "family": "ambient",
+      "label": "Temperatura ambiente",
+      "unit": "C",
+      "display_order": 30
+    }
+  }
+}
