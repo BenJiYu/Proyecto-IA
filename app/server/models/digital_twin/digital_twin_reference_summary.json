@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-05-17T18:12:11.955219+00:00",
+  "input_dataset": "models\\digital_twin\\TG_dataset_digital_twin_v1.parquet",
+  "output_reference": "models/digital_twin/digital_twin_reference.parquet",
+  "output_summary": "models/digital_twin/digital_twin_reference_summary.json",
+  "input_rows": 697920,
+  "rows_after_stable_filter": 661453,
+  "rows_after_optional_filter": 661453,
+  "reference_rows": 208,
+  "available_regimes": [
+    "high",
+    "low",
+    "medium",
+    "stop"
+  ],
+  "source_states_present": [
+    "running_high_load",
+    "running_low_load",
+    "running_medium_load",
+    "stopped"
+  ],
+  "processed_tags": 52,
+  "omitted_tags_count": 0,
+  "omitted_tags": [],
+  "others_tags_count": 15,
+  "others_tags": [
+    "comp_brg_temp_std",
+    "gbx_brg_temp_std",
+    "gbx_vib_std",
+    "gen_brg_temp_std",
+    "gen_cold_air_temp_max",
+    "gen_cold_air_temp_mean",
+    "gen_cold_air_temp_std",
+    "gen_hot_air_temp_max",
+    "gen_hot_air_temp_mean",
+    "gen_hot_air_temp_std",
+    "gen_temp_std",
+    "gen_vib_std",
+    "overall_vib_std",
+    "turb_disch_temp_std",
+    "turb_vib_std"
+  ],
+  "warnings": [],
+  "errors": []
+}

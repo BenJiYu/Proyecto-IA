@@ -106,3 +106,7 @@ app/server/models/**/*.parquet
 app/server/models/**/*.joblib
 app/server/models/**/*.pkl
 app/server/models/**/*.json
+!app/server/models/**/*.parquet
+!app/server/models/**/*.joblib
+!app/server/models/**/*.pkl
+!app/server/models/**/*.json

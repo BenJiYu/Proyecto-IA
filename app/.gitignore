@@ -31,6 +31,10 @@ server/data/**
 *.joblib
 *.pkl
 server/models/**/*.parquet
+!server/models/**/*.joblib
+!server/models/**/*.pkl
+!server/models/**/*.parquet
+!server/models/**/*.json
 
 # Exports generados
 server/data/export/**/*.xlsx
